@@ -313,7 +313,8 @@
 /* ═══════════════════════════════════════════
    THE ROLLING CASE FILE DRAWER
    ═══════════════════════════════════════════ */
-.drawer-root{position:fixed;inset:0;z-index:var(--z-drawer);pointer-events:none}
+.drawer-root{position:fixed;inset:0;z-index:var(--z-drawer);pointer-events:none;visibility:hidden;transition:visibility 0s .95s}
+.drawer-root.is-open{visibility:visible;transition:none}
 .drawer-root.is-open{pointer-events:auto}
 .drawer-scrim{
   position:absolute;inset:0;background:rgba(4,5,5,.62);backdrop-filter:blur(5px);
@@ -548,7 +549,8 @@
 .lightbox figcaption{margin-top:16px;text-align:center;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;color:var(--bone-3);text-transform:uppercase}
 
 /* ═══ PALETTE ═══ */
-.palette-root{position:fixed;inset:0;z-index:var(--z-palette);pointer-events:none}
+.palette-root{position:fixed;inset:0;z-index:var(--z-palette);pointer-events:none;visibility:hidden;transition:visibility 0s .45s}
+.palette-root.is-open{visibility:visible;transition:none}
 .palette-root.is-open{pointer-events:auto}
 .palette-scrim{position:absolute;inset:0;background:rgba(4,5,5,.6);backdrop-filter:blur(6px);opacity:0;transition:.35s}
 .palette-root.is-open .palette-scrim{opacity:1}

@@ -138,6 +138,12 @@
   text-wrap:balance;
 }
 .masthead-body h1 .line{display:block;overflow:hidden}
+.masthead-body h1 .line>span{display:block;animation:riseIn 1.15s var(--ease) backwards}
+.masthead-body h1 .line:nth-child(2)>span{animation-delay:.12s}
+@keyframes riseIn{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.masthead-body .lead,.masthead-cta{animation:fadeUp .9s var(--ease) .34s backwards}
+.masthead-cta{animation-delay:.46s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .masthead-body h1 .ital{font-style:italic;color:var(--amber-2);padding-left:.06em}
 .masthead-body .lead{
   margin-top:22px;max-width:520px;color:var(--bone-2);font-size:1.02rem;line-height:1.65;

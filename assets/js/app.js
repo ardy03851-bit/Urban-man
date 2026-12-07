@@ -95,7 +95,9 @@
       const cx = el.left + el.width / 2;
       const cy = el.top + el.height / 2;
       const px = vw / 2;
-      const py = topSafe + usableH / 2;
+      /* bias the framing slightly upward: panels sit a touch high so the
+         docked HUD never crowds them */
+      const py = topSafe + usableH / 2 - Math.min(18, usableH * 0.03);
       return { s, tx: px - cx * s, ty: py - cy * s };
     },
 
@@ -584,6 +586,7 @@
     renderDrawer(c);
     drawer.root.classList.add("is-open");
     drawer.root.setAttribute("aria-hidden", "false");
+    drawer.root.inert = false;
     document.body.classList.add("has-drawer");
     requestAnimationFrame(() => { drawer.scroll.scrollTop = 0; });
     const closeBtn = $("#drawer-close");
@@ -593,6 +596,7 @@
 
   function closeCase() {
     drawer.root.classList.remove("is-open");
+    drawer.root.inert = true;
     if (lastFocusEl && document.contains(lastFocusEl) && lastFocusEl !== document.body) {
       try { lastFocusEl.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -870,7 +874,7 @@
       clearIndexFilter();
       renderIndex(currentFilter);
       cam.goto("pinboard");
-      setTimeout(() => openCase(c.id), 700);
+      openCase(c.id);
       toast(`Pinned as ${c.ref}. Add sightings from inside the file.`);
     }
   });
@@ -917,6 +921,7 @@
   function openPalette() {
     palette.root.classList.add("is-open");
     palette.root.setAttribute("aria-hidden", "false");
+    palette.root.inert = false;
     palette.q.value = "";
     buildPalette("");
     setTimeout(() => palette.q.focus(), 60);
@@ -924,6 +929,7 @@
   function closePalette() {
     palette.root.classList.remove("is-open");
     palette.root.setAttribute("aria-hidden", "true");
+    palette.root.inert = true;
   }
 
   function moveSel(d) {
@@ -1093,8 +1099,23 @@
   $("#drawer-close")?.addEventListener("click", closeCase);
   $("#drawer-scrim")?.addEventListener("click", closeCase);
 
+  /* keep tab focus inside an open dialog */
+  function trapFocus(e, root) {
+    if (e.key !== "Tab" || !root) return;
+    const f = [...root.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter(el => el.offsetParent !== null || el === document.activeElement);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    const inside = root.contains(document.activeElement);
+    if (!inside) { e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
   /* keyboard */
   document.addEventListener("keydown", e => {
+    if (palette.root.classList.contains("is-open")) trapFocus(e, palette.root.querySelector(".palette"));
+    else if (drawer.root.classList.contains("is-open")) trapFocus(e, drawer.root);
     const typing = e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]");
     if (e.key === "Escape") {
       if (palette.root.classList.contains("is-open")) { closePalette(); return; }
@@ -1142,6 +1163,9 @@
      BOOT
      ═══════════════════════════════════════════ */
   syncMode();
+  drawer.root.inert = true;
+  palette.root.inert = true;
+
   store.load();
   renderIndex(currentFilter);
   buildHudDots();

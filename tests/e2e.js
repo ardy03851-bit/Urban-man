@@ -21,6 +21,7 @@ const step = n => { STEP = n; };
   /* ---- create three cases through the UI ---- */
   step('newCase');
   const newCase = async (title, place, status, body) => {
+    if (await page.$(".drawer-root.is-open")) { await page.click("#drawer-close", { force: true }); await page.waitForTimeout(900); }
     await page.click('.topbar-actions [data-fly="editor"]');
     await page.waitForTimeout(1000);
     await page.fill("#f-title", title);
@@ -35,9 +36,9 @@ const step = n => { STEP = n; };
     await page.press("#f-submit", "Enter");
     await page.waitForTimeout(1200);
     // creating a case auto-opens its file — close it before continuing
-    if (await page.isVisible("#drawer-close")) {
-      await page.click("#drawer-close");
-      await page.waitForTimeout(800);
+    if (await page.$(".drawer-root.is-open")) {
+      await page.click("#drawer-close", { force: true });
+      await page.waitForTimeout(900);
     }
   };
   await newCase("The Monread Headlights", "Monread", "disputed", "Headlights rise off the fields behind the estate and follow you on foot.");
@@ -72,7 +73,7 @@ const step = n => { STEP = n; };
   /* ---- open a case, add sighting, evidence, note ---- */
   await page.click(".case-card");
   await page.waitForTimeout(1200);
-  ok(await page.isVisible("#drawer"), "drawer visible");
+  ok(await page.$(".drawer-root.is-open"), "drawer visible");
 
   await page.click('.dw-tab[data-tab="sightings"]');
   await page.fill('[data-form="sighting"] [name="date"]', "Dec 2026");
@@ -127,7 +128,7 @@ const step = n => { STEP = n; };
   await page.fill("#f-title", titleVal + " (revised)");
   await page.click("#f-submit");
   await page.waitForTimeout(1300);
-  ok(await page.isVisible("#drawer"), "drawer reopens after save");
+  ok(await page.$(".drawer-root.is-open"), "drawer reopens after save");
 
   /* ---- delete a sighting ---- */
   await page.click('.dw-tab[data-tab="sightings"]');

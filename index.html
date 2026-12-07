@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Naas Archive — Urban Legends of Co. Kildare</title>
+<meta name="description" content="A field registry of urban legends from Naas, County Kildare. Case files, sightings, evidence and field notes — beginning with The Haunting of Bladders Lane." />
+<meta name="theme-color" content="#0b0c0c" />
+<meta property="og:title" content="The Naas Archive — Urban Legends of Co. Kildare" />
+<meta property="og:description" content="Case files, sightings and evidence from the roads around Naas. File your own." />
+<meta property="og:image" content="assets/img/lane-night.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0c'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%23e0a95f'/%3E%3C/svg%3E" />
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/board.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ══════════════ TOP BAR ══════════════ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" data-fly="masthead" aria-label="The Naas Archive — home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.1"/><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width=".6" opacity=".5"/><path d="M12 6.4l1.7 3.9 3.9 1.7-3.9 1.7L12 17.6l-1.7-3.9L6.4 12l3.9-1.7z" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-type">
+      <strong>The Naas Archive</strong>
+      <em>Urban legends · Co. Kildare</em>
+    </span>
+  </a>
+
+  <nav class="topnav" id="topnav" aria-label="Sections">
+    <button class="nav-chip" data-fly="pinboard"><span>01</span> Case files</button>
+    <button class="nav-chip" data-fly="place"><span>02</span> The place</button>
+    <button class="nav-chip" data-fly="fieldnotes"><span>03</span> Field notes</button>
+    <button class="nav-chip" data-fly="colophon"><span>04</span> The archive</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <button class="btn btn-ghost btn-sm" id="btn-search" aria-keyshortcuts="/">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Search <kbd>/</kbd>
+    </button>
+    <button class="btn btn-solid btn-sm" data-fly="editor">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      File a legend
+    </button>
+    <button class="topbar-burger" id="btn-menu" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════ CAMERA + BOARD ══════════════ -->
+<main id="main" class="cam-stage" aria-label="The board">
+  <div class="cam-world" id="cam-world">
+    <div class="cam-board" id="cam-board">
+
+      <div class="board-grid" aria-hidden="true"></div>
+      <div class="board-marks" aria-hidden="true">
+        <span class="bm bm-tl"></span><span class="bm bm-tr"></span>
+        <span class="bm bm-bl"></span><span class="bm bm-br"></span>
+      </div>
+      <svg class="board-thread" id="thread" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+      <!-- ░░ 01 MASTHEAD ░░ -->
+      <section class="panel p-masthead" data-panel="masthead" aria-labelledby="t-masthead">
+        <div class="masthead-media" aria-hidden="true">
+          <img src="assets/img/lane-night.jpg" alt="" width="1600" height="900" fetchpriority="high" />
+        </div>
+        <div class="masthead-spot" aria-hidden="true"></div>
+        <div class="panel-inner masthead-inner">
+          <div class="masthead-top">
+            <span class="kicker"><i class="pulse"></i> Co. Kildare · Registry est. 2026</span>
+            <span class="kicker mono">N 53.2158° · W 6.6669°</span>
+          </div>
+
+          <div class="masthead-body">
+            <h1 id="t-masthead">
+              <span class="line">The roads remember</span>
+              <span class="line ital">what the town forgets.</span>
+            </h1>
+            <p class="lead">
+              A working archive of urban legends from Naas, Kildare town and the back roads
+              out past Piper's Hill. Cases open, sightings logged, evidence filed — and a
+              place for your own story.
+            </p>
+            <div class="masthead-cta">
+              <button class="btn btn-solid" data-fly="pinboard">
+                Open the case files
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="btn btn-line" data-fly="editor">File your own legend</button>
+            </div>
+          </div>
+
+          <div class="masthead-foot">
+            <div class="mh-stat"><span class="mh-num" data-stat="cases">01</span><span class="mh-lab">case open</span></div>
+            <div class="mh-stat"><span class="mh-num" data-stat="sightings">06</span><span class="mh-lab">sightings</span></div>
+            <div class="mh-stat"><span class="mh-num" data-stat="towns">01</span><span class="mh-lab">townlands</span></div>
+            <p class="mh-note">Every entry is written by hand. Nothing here is a news report. Treat it as what it is.</p>
+          </div>
+        </div>
+        <span class="panel-tab">01 / Masthead</span>
+      </section>
+
+      <!-- ░░ 02 PINBOARD / INDEX ░░ -->
+      <section class="panel p-wide p-pinboard" data-panel="pinboard" aria-labelledby="t-pinboard">
+        <div class="panel-inner">
+          <header class="panel-head">
+            <div class="ph-text">
+              <span class="kicker">02 — The index</span>
+              <h2 id="t-pinboard">Case files</h2>
+              <p>Everything the archive has collected so far. Pinned newest first; open a card and the full file rolls out from underneath.</p>
+            </div>
+            <div class="ph-tools">
+              <label class="searchbox">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                <input type="search" id="index-search" placeholder="Search titles, places, tags, text…" autocomplete="off" />
+                <kbd>/</kbd>
+              </label>
+              <div class="seg" role="group" aria-label="Filter by status" id="status-filter">
+                <button class="seg-btn is-on" data-status="all">All</button>
+                <button class="seg-btn" data-status="open">Open</button>
+                <button class="seg-btn" data-status="cold">Cold</button>
+                <button class="seg-btn" data-status="archive">Archived</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="pin-grid" id="pin-grid" aria-live="polite"></div>
+
+          <div class="recent" id="recent" hidden>
+            <div class="recent-head">
+              <span class="kicker">Latest from the archive</span>
+              <button class="recent-all" data-fly="editor">Start a new file →</button>
+            </div>
+            <ul class="recent-list" id="recent-list"></ul>
+          </div>
+
+          <div class="pin-empty" id="pin-empty" hidden>
+            <span class="pe-glyph">◌</span>
+            <h3>Nothing pinned here yet</h3>
+            <p>No case matches that search. Clear it, or start a new file on the board.</p>
+            <button class="btn btn-line btn-sm" id="pin-empty-reset">Clear filter</button>
+          </div>
+
+          <footer class="panel-foot">
+            <span class="mono" id="index-count">2 cases · 1 open</span>
+            <div class="ph-actions">
+              <button class="btn btn-line btn-sm" data-export-quick>Export a copy</button>
+              <button class="btn btn-solid btn-sm" data-fly="editor">+ New case file</button>
+            </div>
+          </footer>
+        </div>
+        <span class="panel-tab">02 / Index</span>
+      </section>
+
+      <!-- ░░ 03 THE PLACE ░░ -->
+      <section class="panel p-place" data-panel="place" aria-labelledby="t-place">
+        <div class="panel-inner">
+          <header class="panel-head">
+            <div class="ph-text">
+              <span class="kicker">03 — Ground truth</span>
+              <h2 id="t-place">The place</h2>
+              <p>Every legend needs a road. Naas was the assembly place of the kings of Leinster, and its lanes have been walking people home for a thousand years.</p>
+            </div>
+          </header>
+          <div class="mapboard" id="mapboard">
+            <div class="mapboard-art" aria-hidden="true">
+              <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="mapgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-width=".5" opacity=".18"/>
+                  </pattern>
+                </defs>
+                <rect width="600" height="420" fill="url(#mapgrid)"/>
+                <path class="map-road" d="M-20 300C80 280 120 196 210 190S360 226 430 176 520 110 640 96"/>
+                <path class="map-road" d="M-20 150C90 160 150 118 250 128s170 60 250 44 110-56 130-64"/>
+                <path class="map-road map-road--minor" d="M120 440C140 340 210 300 230 210S250 60 268 -20"/>
+                <path class="map-road map-road--minor" d="M430 440C400 340 440 250 420 176"/>
+                <path class="map-river" d="M-10 60C120 90 180 40 300 70s220 70 320 40"/>
+                <text class="map-label" x="300" y="352">NAAS · NÁS NA RÍOGH</text>
+                <text class="map-label map-label--sm" x="52" y="242">CURRAGH ROAD</text>
+                <text class="map-label map-label--sm" x="392" y="120">SALLINS ROAD</text>
+                <text class="map-label map-label--sm" x="196" y="392">MONREAD</text>
+              </svg>
+            </div>
+            <div class="map-pins" id="map-pins"></div>
+            <div class="map-legend mono">
+              <span><i class="dot dot-open"></i> open case</span>
+              <span><i class="dot dot-cold"></i> cold</span>
+              <span><i class="dot dot-arch"></i> archived</span>
+            </div>
+          </div>
+          <div class="map-caption">
+            <h3>Piper's Hill &amp; the lanes behind it</h3>
+            <p>Most of the testimony here comes from the walk between Piper's Hill, the Curragh Road and the older terraces behind Naas West — twenty minutes that a lot of people have made at 11 p.m. and regretted.</p>
+          </div>
+        </div>
+        <span class="panel-tab">03 / The place</span>
+      </section>
+
+      <!-- ░░ 04 FIELD NOTES ░░ -->
+      <section class="panel p-fieldnotes" data-panel="fieldnotes" aria-labelledby="t-fieldnotes">
+        <div class="panel-inner">
+          <header class="panel-head">
+            <div class="ph-text">
+              <span class="kicker">04 — Field notes</span>
+              <h2 id="t-fieldnotes">How to keep a good record</h2>
+              <p>An archive is only as good as its discipline. Four rules keep a story worth retelling.</p>
+            </div>
+          </header>
+          <ol class="rules" id="rules">
+            <li>
+              <span class="rule-num">i</span>
+              <div><h3>Write it down the same night</h3><p>Memory tidies itself up within a day. Note the time, the weather and which lamp you were under before you decide what it meant.</p></div>
+            </li>
+            <li>
+              <span class="rule-num">ii</span>
+              <div><h3>Date every sighting</h3><p>An undated story is a rumour; a dated one is a record. Even "around Hallowe'en, 2019" is worth more than nothing.</p></div>
+            </li>
+            <li>
+              <span class="rule-num">iii</span>
+              <div><h3>Name the place, not the mood</h3><p>"The bend past the third lamp" beats "a dark road". Local detail is what makes a legend stick to a town.</p></div>
+            </li>
+            <li>
+              <span class="rule-num">iv</span>
+              <div><h3>Keep the doubt in</h3><p>Write what you saw, then what else it could have been. The best legends live in that gap — nobody trusts a story with no doubt in it.</p></div>
+            </li>
+          </ol>
+
+          <div class="note-card">
+            <span class="kicker">A note on belief</span>
+            <p>Nothing in this archive asks to be believed. Kildare is a county of good storytellers and better liars, and both are welcome here. What is not welcome is a story told badly.</p>
+            <span class="sign">— The archivist</span>
+          </div>
+        </div>
+        <span class="panel-tab">04 / Field notes</span>
+      </section>
+
+      <!-- ░░ 05 EDITOR ░░ -->
+      <section class="panel p-wide p-editor" data-panel="editor" aria-labelledby="t-editor">
+        <div class="panel-inner">
+          <header class="panel-head">
+            <div class="ph-text">
+              <span class="kicker">05 — Intake</span>
+              <h2 id="t-editor">File a legend</h2>
+              <p>Everything is saved on this device — no account, no server. Add sightings, evidence and field notes from inside the file afterwards.</p>
+            </div>
+            <div class="ph-badge mono">FORM K-01</div>
+          </header>
+
+          <form class="case-form" id="case-form" novalidate>
+            <input type="hidden" id="f-id" />
+            <div class="form-grid">
+              <div class="field field--wide">
+                <label for="f-title">Title of the legend <span class="req">required</span></label>
+                <input id="f-title" name="title" type="text" required maxlength="90" placeholder="e.g. The Haunting of Bladders Lane" />
+                <span class="hint">The name people already use for it. Keep it plain, let the subtitle do the work.</span>
+              </div>
+              <div class="field field--wide">
+                <label for="f-subtitle">Subtitle</label>
+                <input id="f-subtitle" name="subtitle" type="text" maxlength="140" placeholder="One line that makes a stranger want to read on." />
+              </div>
+              <div class="field">
+                <label for="f-place">Place</label>
+                <input id="f-place" name="place" type="text" list="place-list" maxlength="60" placeholder="Naas" />
+                <datalist id="place-list">
+                  <option value="Naas"></option><option value="Kildare Town"></option>
+                  <option value="Sallins"></option><option value="Clane"></option>
+                  <option value="Newbridge"></option><option value="The Curragh"></option>
+                  <option value="Monread"></option><option value="Piper's Hill"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="f-status">Status</label>
+                <select id="f-status" name="status">
+                  <option value="open">Open — sightings still coming in</option>
+                  <option value="cold">Cold — nothing new in years</option>
+                  <option value="archive">Archived — explained, or closed</option>
+                  <option value="disputed">Disputed — accounts conflict</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-firstSeen">First reported</label>
+                <input id="f-firstSeen" name="firstSeen" type="text" maxlength="30" placeholder="e.g. 1968" />
+              </div>
+              <div class="field">
+                <label for="f-verdict">Verdict</label>
+                <input id="f-verdict" name="verdict" type="text" maxlength="60" placeholder="e.g. Unresolved · still reported" />
+              </div>
+              <div class="field field--wide">
+                <label for="f-summary">Summary</label>
+                <textarea id="f-summary" name="summary" rows="3" maxlength="400" placeholder="Two or three sentences. What happens, to whom, and where."></textarea>
+              </div>
+              <div class="field field--wide">
+                <label for="f-body">The full account</label>
+                <textarea id="f-body" name="body" rows="7" maxlength="12000" placeholder="Write the story. Leave a blank line between paragraphs."></textarea>
+                <span class="hint">Blank lines become paragraphs. This is where the legend actually lives.</span>
+              </div>
+              <div class="field field--wide">
+                <label for="f-tags">Tags</label>
+                <input id="f-tags" name="tags" type="text" maxlength="120" placeholder="lane, figure, headlights, 1990s" />
+                <span class="hint">Comma separated. Used by search and the index filters.</span>
+              </div>
+              <div class="field field--wide">
+                <label for="f-cover">Cover image</label>
+                <select id="f-cover" name="cover">
+                  <option value="assets/img/lane-night.jpg">Lane at night (default)</option>
+                  <option value="assets/img/evidence-lights.jpg">Three lamps in fog</option>
+                  <option value="assets/img/evidence-figure.jpg">Figure in fog (mono)</option>
+                  <option value="assets/img/evidence-hedge.jpg">Hedge bank</option>
+                  <option value="assets/img/evidence-gate.jpg">Chained gate</option>
+                  <option value="__custom">Paste my own image URL…</option>
+                </select>
+                <input id="f-cover-custom" class="is-hidden" type="url" placeholder="https://… or assets/img/your-file.jpg" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-solid" id="f-submit">Pin it to the board</button>
+              <button type="button" class="btn btn-line" id="f-cancel" hidden>Cancel edit</button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </div>
+          </form>
+        </div>
+        <span class="panel-tab panel-tab--tr">05 / Intake</span>
+      </section>
+
+      <!-- ░░ 06 COLOPHON ░░ -->
+      <section class="panel p-colophon" data-panel="colophon" aria-labelledby="t-colophon">
+        <div class="panel-inner">
+          <header class="panel-head">
+            <div class="ph-text">
+              <span class="kicker">06 — The archive</span>
+              <h2 id="t-colophon">About this registry</h2>
+            </div>
+          </header>
+          <div class="colo">
+            <p class="colo-lead">The Naas Archive keeps the stories that don't make the paper: the figure at the lamp, the car that follows you home, the gate that will not stay shut.</p>
+            <p>It began with <em>The Haunting of Bladders Lane</em> and is meant to keep going — one lane, one estate, one school-gate rumour at a time. Everything lives in this browser. Nothing is sent anywhere.</p>
+
+            <div class="stat-strip stat-strip--2" id="stat-strip">
+              <div class="stat"><span class="stat-num" data-count="cases">01</span><span class="stat-lab">cases</span></div>
+              <div class="stat"><span class="stat-num" data-count="sightings">00</span><span class="stat-lab">sightings</span></div>
+              <div class="stat"><span class="stat-num" data-count="evidence">00</span><span class="stat-lab">evidence</span></div>
+              <div class="stat"><span class="stat-num" data-count="days">00</span><span class="stat-lab">days open</span></div>
+            </div>
+
+            <div class="colo-grid">
+              <div><span class="kicker">Your data</span><p class="mono small">Cases, sightings and notes are stored locally in this browser. Export a copy before clearing it.</p></div>
+              <div><span class="kicker">House style</span><p class="mono small">Plain place names, real dates, doubt kept in. No haunted photocopiers.</p></div>
+            </div>
+            <div class="colo-actions">
+              <button class="btn btn-line btn-sm" id="btn-export">Export .json</button>
+              <button class="btn btn-line btn-sm" id="btn-import">Import</button>
+              <input type="file" id="file-import" accept="application/json" class="is-hidden" />
+              <button class="btn btn-danger btn-sm" id="btn-reset">Reset</button>
+            </div>
+            <p class="colo-fine mono">Written in Naas, Co. Kildare. Set in Instrument Serif &amp; Instrument Sans. Photography generated for atmosphere, not evidence.</p>
+          </div>
+        </div>
+        <span class="panel-tab">06 / Colophon</span>
+      </section>
+
+    </div><!-- /board -->
+  </div><!-- /world -->
+
+  <!-- soft edge light -->
+  <div class="stage-light" aria-hidden="true"></div>
+</main>
+
+<!-- ══════════════ HUD ══════════════ -->
+<div class="hud" id="hud">
+  <div class="hud-map" id="hud-map" aria-hidden="true">
+    <svg viewBox="0 0 3400 2200" preserveAspectRatio="xMidYMid meet">
+      <rect class="hm-frame" x="0" y="0" width="3400" height="2200" />
+      <g class="hm-dots" id="hm-dots"></g>
+      <rect class="hm-view" id="hm-view" x="0" y="0" width="900" height="600" />
+    </svg>
+    <span class="hud-map-lab mono">board</span>
+  </div>
+  <div class="hud-read mono">
+    <span id="hud-coords">x 0000 · y 0000</span>
+    <span class="hud-sep">/</span>
+    <span id="hud-panel">Masthead</span>
+    <span class="hud-sep">/</span>
+    <span class="hud-hint">drag to look · scroll to zoom · 1–6 to jump</span>
+  </div>
+  <div class="hud-zoom">
+    <button class="icon-btn" id="zoom-out" aria-label="Zoom out">−</button>
+    <button class="icon-btn" id="zoom-reset" aria-label="Reset view">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="zoom-in" aria-label="Zoom in">+</button>
+  </div>
+</div>
+
+<!-- ══════════════ CASE FILE DRAWER ══════════════ -->
+<div class="drawer-root" id="drawer-root" aria-hidden="true">
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+  <article class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-grip" aria-hidden="true"><span></span></div>
+    <div class="drawer-scroll" id="drawer-scroll">
+      <div id="drawer-content"></div>
+    </div>
+    <div class="drawer-rail" aria-hidden="true"></div>
+  </article>
+  <button class="drawer-close" id="drawer-close" aria-label="Close case file">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Close</span>
+  </button>
+</div>
+
+<!-- ══════════════ COMMAND PALETTE ══════════════ -->
+<div class="palette-root" id="palette-root" aria-hidden="true">
+  <div class="palette-scrim" id="palette-scrim"></div>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Search the archive">
+    <div class="palette-input">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <input id="palette-q" type="text" placeholder="Search cases, places, sightings…" autocomplete="off" />
+      <kbd>esc</kbd>
+    </div>
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot mono"><span>↑↓ move</span><span>↵ open</span><span>/ search</span></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">This archive needs JavaScript to move the camera across the board. Please enable it and reload.</div>
+</noscript>
+</body>
+</html>
